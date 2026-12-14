@@ -15,10 +15,10 @@ has_toc: false
 
 ## Introduction
 
-The **Ontimize Web Map** is an implementation of leaflet map library for library using [OntimizeWeb](https://github.com/OntimizeWeb/ontimize-web-ngx/tree/main.15.x){:target="_blank"}.
+The **Ontimize Web Map** is an implementation of leaflet map library for library using [OntimizeWeb](https://github.com/OntimizeWeb/ontimize-web-ngx/tree/18.x.x){:target="_blank"}.
 
 ## Support
-The Ontimize Web Map module is available in [github](https://github.com/OntimizeWeb/ontimize-web-ngx-map/tree/main.15.x){:target="_blank"} where you can start discussions, add bug reports or feature requests in the [issues](https://github.com/OntimizeWeb/ontimize-web-ngx-map/issues){:target="_blank"} section.
+The Ontimize Web Map module is available in [github](https://github.com/OntimizeWeb/ontimize-web-ngx-map/tree/18.x.x){:target="_blank"} where you can start discussions, add bug reports or feature requests in the [issues](https://github.com/OntimizeWeb/ontimize-web-ngx-map/issues){:target="_blank"} section.
 
 ## Documentation
 You can see the complete documentation [here]({{ base_path }}/map/overview/).

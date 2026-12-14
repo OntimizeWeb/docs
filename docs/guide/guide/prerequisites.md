@@ -39,7 +39,7 @@ You need to have installed [Angular CLI](https://cli.angular.io/){:target="_blan
 npm install -g @angular/cli@latest
 ```
 
-*Note*: '*ontimize-web-ngx@15.0.0*' is using '*@angular/cli@15.2.9'*
+*Note*: '*ontimize-web-ngx@18.0.0*' is using '*@angular/cli@18.2*'. Install that major version to create projects compatible with it (`npm install -g @angular/cli@18`).
 
 ## Git ##
 

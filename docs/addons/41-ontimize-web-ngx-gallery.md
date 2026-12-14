@@ -14,7 +14,7 @@ has_toc: false
 {% include toc %}
 
 ## Introduction
-The **Ontimize Web Gallery** is an implementation of a gallery of images and videos using [OntimizeWeb](https://github.com/OntimizeWeb/ontimize-web-ngx/tree/main.15.x){:target="_blank"}.
+The **Ontimize Web Gallery** is an implementation of a gallery of images and videos using [OntimizeWeb](https://github.com/OntimizeWeb/ontimize-web-ngx/tree/18.x.x){:target="_blank"}.
 
 ## Support
 The Ontimize Web Gallery module is available in [github](https://github.com/OntimizeWeb/ontimize-web-ngx-gallery){:target="_blank"} where you can start discussions, add bug reports or feature requests in the [issues](https://github.com/OntimizeWeb/ontimize-web-ngx-gallery/issues){:target="_blank"} section.

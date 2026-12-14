@@ -14,10 +14,10 @@ has_toc: false
 {% include toc %}
 
 ## Introduction
-The **Ontimize Web Charts** is an implementation of swimlane library using [OntimizeWeb](https://github.com/OntimizeWeb/ontimize-web-ngx/tree/main.15.x){:target="_blank"}.
+The **Ontimize Web Charts** is an implementation of swimlane library using [OntimizeWeb](https://github.com/OntimizeWeb/ontimize-web-ngx/tree/18.x.x){:target="_blank"}.
 
 ## Support
-The Ontimize Web Charts module is available in [github](https://github.com/OntimizeWeb/ontimize-web-ngx-charts/tree/main.15.x){:target="_blank"} where you can start discussions, add bug reports or feature requests in the [issues](https://github.com/OntimizeWeb/ontimize-web-ngx-charts/issues){:target="_blank"} section.
+The Ontimize Web Charts module is available in [github](https://github.com/OntimizeWeb/ontimize-web-ngx-charts/tree/18.x.x){:target="_blank"} where you can start discussions, add bug reports or feature requests in the [issues](https://github.com/OntimizeWeb/ontimize-web-ngx-charts/issues){:target="_blank"} section.
 
 ## Documentation
 You can see the complete documentation [here]({{ base_path }}/charts/overview/).
