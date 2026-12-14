@@ -35,7 +35,7 @@ Quick reference for every breaking change shipped between **ontimize-web-ngx** 1
 | `next.10` | `o-daterange-legacy-input` removed entirely (was already deprecated). | [16. Removed o-daterange-legacy-input component](#16-removed-o-daterange-legacy-input-component) |
 | `next.0` (documented in `next.10`) | Custom SVG icon sprite shrank from ~45 to 10 icons — unrecognised `svgIcon="ontimize:X"` names silently render an empty icon. | [17. Reduced Material Symbols icon set](#17-reduced-material-symbols-icon-set-custom-svg-icons) |
 | `next.10` | `row-height` and the legacy `dense` attribute no longer affect table/list/grid row height. | [18. Row height now follows theme density](#18-row-height-now-follows-theme-density) |
-| `next.10` | Luxon replaces Moment.js as the default date engine. | [19. Date engine: Luxon is now the default](#19-date-engine-luxon-is-now-the-default) |
+| `next.10` | Luxon replaces Moment.js as the default date engine. | [19. Date engine: Luxon is now the default](#19-date-engine-luxon-is-now-the-default) · [19.1 Migrate from Moment.js to Luxon](#191-migrate-your-application-from-momentjs-to-luxon) |
 | `next.10` | New `label` field on `OActionStyle`; the `o-form` toolbar's accept button now shows mode-dependent text instead of always `'INSERT'`. | [20. Action label configuration (`label` field)](#20-action-label-configuration-label-field) |
 
 ---
@@ -551,7 +551,13 @@ new FormGroup({ name: new FormControl('') });
 [ ] Guards: use authGuard/permissionsGuard functional guards
 [ ] SCSS custom styles: replace mat.m2-get-color-from-palette()
     with var(--mat-sys-primary) / var(--o-fg-*) / var(--o-font-*)
-[ ] Smoke test: form, table, list, grid, sidenav
+[ ] Dates: npm install @angular/material-luxon-adapter@^18.2.0
+    (only when installing with --legacy-peer-deps)
+[ ] Dates: translate custom format tokens from Moment.js to Luxon
+    (DD/MM/YYYY → dd/MM/yyyy, L → D, LL → DD)
+[ ] Dates: oMoment → oLuxon, MomentService → LuxonService,
+    moment() → DateTime, [date-class] callbacks receive a DateTime
+[ ] Smoke test: form, table, list, grid, sidenav, date inputs
 ```
 
 ---
@@ -917,6 +923,180 @@ This is breaking in two ways:
 A new `O_DATE_ADAPTER` injection token and the `provideODateAdapter('luxon' | 'moment')` helper let you pick the date adapter for the whole application, a route, or a component subtree.
 
 See the [Date handling guide]({{ base_path }}/guide/date-handling/) for the full format-token table, the `date-class` details and `provideODateAdapter` examples.
+
+### 19.1 Migrate your application from Moment.js to Luxon
+
+The framework's own date components need no changes: if you never customised a date format, they keep working with their localized default format, now resolved by Luxon. The steps below cover the Moment.js code **in your own application** — custom formats, pipes, services, callbacks and direct `moment` calls.
+
+If you cannot migrate everything at once, keep Moment.js in part of the application with `provideODateAdapter('moment')` — it accepts any injector scope (the whole application, a route or a component subtree) — and migrate one section at a time:
+
+```typescript
+// Only the routes under 'legacy' keep the Moment.js behaviour
+{
+  path: 'legacy',
+  providers: [provideODateAdapter('moment')],
+  loadChildren: () => import('./legacy/legacy.routes').then(m => m.LEGACY_ROUTES)
+}
+```
+
+This is a transition mechanism, not a long-term option: the whole Moment.js API of the framework is deprecated.
+
+#### Step 1 — Install the dependencies
+
+`luxon` and `moment` are dependencies of `ontimize-web-ngx` and are installed automatically. `@angular/material-luxon-adapter` is a **peerDependency**: npm installs it automatically unless you use `--legacy-peer-deps`. In that case, add it to your project, or the build fails with `TS2307: Cannot find module '@angular/material-luxon-adapter'`:
+
+```bash
+npm install @angular/material-luxon-adapter@^18.2.0
+```
+
+If your own code imports Luxon, declare it as a direct dependency and add its typings (Luxon does not ship its own):
+
+```bash
+npm install luxon@^3.7.2
+npm install --save-dev @types/luxon
+```
+
+#### Step 2 — Translate the date format tokens
+
+Every format input is now interpreted with Luxon tokens:
+
+- `format` in `o-date-input`, `o-daterange-input`, `o-table-cell-editor-date`, `o-table-cell-renderer-date`, `o-table-cell-renderer-time`, `o-combo-renderer-date` and `o-list-picker-renderer-date` (and `o-table-column` with `type="date"`).
+- `value-format` and `date-format` in `o-time-input`, and `date-format` in `o-table-cell-editor-time`.
+- Format strings in your TypeScript code: constants, custom `MAT_DATE_FORMATS`, arguments to `parseDate()` or to the date pipe.
+
+```diff
+- <o-date-input attr="BIRTHDATE" format="DD/MM/YYYY"></o-date-input>
++ <o-date-input attr="BIRTHDATE" format="dd/MM/yyyy"></o-date-input>
+
+- <o-table-column attr="START_DATE" type="date" format="LL"></o-table-column>
++ <o-table-column attr="START_DATE" type="date" format="DD"></o-table-column>
+```
+
+Most common equivalences:
+
+| Meaning | Moment.js | Luxon |
+|---|---|---|
+| Localized short date | `L` | `D` |
+| Localized long date | `LL` | `DD` |
+| Localized time | `LT` | `t` |
+| Day of month (1 / 01) | `D` / `DD` | `d` / `dd` |
+| Weekday name (Mon / Monday) | `ddd` / `dddd` | `EEE` / `EEEE` |
+| Month (01 / Jan / January) | `MM` / `MMM` / `MMMM` | `MM` / `MMM` / `MMMM` |
+| Year (26 / 2026) | `YY` / `YYYY` | `yy` / `yyyy` |
+| Hour, minute, second | `HH` / `hh`, `mm`, `ss` | `HH` / `hh`, `mm`, `ss` |
+| Meridiem | `a` / `A` | `a` |
+| Literal text | `[T]` | `'T'` |
+
+> A Moment.js format left untranslated does **not** throw an error — it renders a wrong value. For example, Luxon reads `DD` as the localized date and `L` as the month number. Check the full [Luxon table of tokens](https://moment.github.io/luxon/#/formatting?id=table-of-tokens){:target="_blank"}.
+
+#### Step 3 — Replace the `oMoment` pipe with `oLuxon`
+
+`oLuxon` takes the same `{ format }` argument as `oMoment`, with Luxon tokens:
+
+```diff
+- {{ order.date | oMoment:{ format: 'DD/MM/YYYY' } }}
++ {{ order.date | oLuxon:{ format: 'dd/MM/yyyy' } }}
+```
+
+In standalone components, import `OLuxonPipe` instead of `OMomentPipe`:
+
+```diff
+- import { OMomentPipe } from 'ontimize-web-ngx';
++ import { OLuxonPipe } from 'ontimize-web-ngx';
+
+  @Component({
+    standalone: true,
+-   imports: [OMomentPipe],
++   imports: [OLuxonPipe],
+    ...
+  })
+```
+
+The argument interface `IMomentPipeArgument` is replaced by `ILuxonPipeArgument`.
+
+#### Step 4 — Replace `MomentService` with `LuxonService`
+
+`LuxonService` has the same API as `MomentService` (`parseDate(value, format?, locale?)`, `load(locale)`, `getLocale()`), and it is also kept in sync with the application language. Only the format tokens change:
+
+```diff
+- import { MomentService } from 'ontimize-web-ngx';
++ import { LuxonService } from 'ontimize-web-ngx';
+
+  export class OrdersComponent {
+-   private momentService = inject(MomentService);
++   private luxonService = inject(LuxonService);
+
+    getLabel(value: number): string {
+-     return this.momentService.parseDate(value, 'DD/MM/YYYY');
++     return this.luxonService.parseDate(value, 'dd/MM/yyyy');
+    }
+  }
+```
+
+If your application overrides the static `MomentService.defaultFormat` (default `'L'`), set `LuxonService.defaultFormat` (default `'D'`) instead.
+
+#### Step 5 — Update the `date-class` callbacks
+
+The `[date-class]` callback of `o-date-input` and `o-daterange-input` now receives a Luxon `DateTime`. Moment.js methods called on its parameter throw at runtime:
+
+```diff
+- import { Moment } from 'moment';
++ import { DateTime } from 'luxon';
+
+- customDateClass = (m: Moment) => (m.date() === 1 ? 'first-day-of-month' : '');
++ customDateClass = (dt: DateTime) => (dt.day === 1 ? 'first-day-of-month' : '');
+```
+
+#### Step 6 — Replace direct Moment.js calls in your code
+
+Look for `import ... from 'moment'` and `moment(` in your sources and replace them with the Luxon `DateTime` API:
+
+| Moment.js | Luxon |
+|---|---|
+| `moment()` | `DateTime.now()` |
+| `moment(jsDate)` | `DateTime.fromJSDate(jsDate)` |
+| `moment(millis)` | `DateTime.fromMillis(millis)` |
+| `moment(isoString)` | `DateTime.fromISO(isoString)` |
+| `moment(text, 'DD/MM/YYYY')` | `DateTime.fromFormat(text, 'dd/MM/yyyy')` |
+| `m.format('DD/MM/YYYY')` | `dt.toFormat('dd/MM/yyyy')` |
+| `m.toDate()` / `m.valueOf()` | `dt.toJSDate()` / `dt.toMillis()` |
+| `m.toISOString()` | `dt.toUTC().toISO()` |
+| `m.isValid()` | `dt.isValid` (property) |
+| `m.date()` / `m.month()` / `m.year()` | `dt.day` / `dt.month` / `dt.year` |
+| `m.isoWeekday()` | `dt.weekday` (1 = Monday … 7 = Sunday) |
+| `m.add(1, 'days')` / `m.subtract(1, 'months')` | `dt.plus({ days: 1 })` / `dt.minus({ months: 1 })` |
+| `m.startOf('month')` / `m.endOf('day')` | `dt.startOf('month')` / `dt.endOf('day')` |
+| `a.isBefore(b)` / `a.isAfter(b)` | `a < b` / `a > b` |
+| `a.isSame(b, 'day')` | `a.hasSame(b, 'day')` |
+| `b.diff(a, 'days')` | `b.diff(a, 'days').days` |
+| `m.locale('es')` | `dt.setLocale('es')` |
+
+Watch out for these differences:
+
+- **Luxon objects are immutable.** `m.add(...)` modifies `m`, but `dt.plus(...)`, `minus`, `startOf`, `set` and `setLocale` return a **new** `DateTime` — assign the result (`dt = dt.plus({ days: 1 })`).
+- **Months are 1-based** in Luxon (1 = January), 0-based in Moment.js (0 = January). Review every `month()` call and every month computed by hand.
+- **Weeks start on Monday**: `startOf('week')` uses ISO weeks, while Moment.js followed the locale. Use `startOf('week', { useLocaleWeeks: true })` to keep the locale-dependent behaviour.
+- **Locale**: the framework keeps `LuxonService` in sync with the application language, but it does not change Luxon's global locale. When you create a `DateTime` yourself, pass the locale explicitly, for example `DateTime.fromMillis(value, { locale: this.luxonService.getLocale() })`.
+
+The ambient `DateAdapter` provided by the framework is Luxon-based too. If your application uses its own `mat-datepicker`, its value is now a `DateTime` instead of a `Moment`, and any custom `MAT_DATE_FORMATS` you provide must use Luxon tokens (Step 2).
+
+#### Step 7 — `o-calendar` (ontimize-web-ngx-extra-components)
+
+With `value-type="string"`, `o-calendar` formats the boundaries of its date range filter with Luxon. Set `value-format` explicitly with Luxon tokens instead of relying on its default (`'L'`, a Moment.js token):
+
+```html
+<o-calendar ... value-type="string" value-format="dd/MM/yyyy"></o-calendar>
+```
+
+#### Step 8 — Clean up
+
+Once nothing in your code uses Moment.js:
+
+- Remove any `provideODateAdapter('moment')` you added during the transition.
+- Remove `moment` from your own `package.json` (`npm uninstall moment`). It stays installed as a dependency of `ontimize-web-ngx`.
+- Keep `@angular/material-moment-adapter`: it is still a peerDependency of `ontimize-web-ngx`.
+
+Finally, test the screens that show or edit dates: date inputs and date ranges, table date columns and their filters, and any date-based query sent to the server.
 
 ---
 
