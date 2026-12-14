@@ -13,6 +13,8 @@ nav_order: 1
 
 The **OntimizeWeb** map allows you to manage maps your application like creating markers, managing events, using GeoJson and integrating WMS service, etc.
 
+From version **18.0.0**, the library requires `ontimize-web-ngx ^18.0.0-next.0` and Angular `^18.2.0`. All map components are now **standalone**. Import them directly together with `OMAP_PROVIDERS`, or keep using `OMapModule`. See the [installation guide]({{ base_path }}/map/installation/) for details.
+
 
 ![Basic map]({{ "/assets/images/map/basic-map.png" | absolute_url }}){: .comp-example-img width='60%'}
 
