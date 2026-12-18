@@ -76,7 +76,7 @@ attributes: [
   type: "no | false | yes | true",
   default: "no",
   required: "",
-  description: "Indicates whether or not to stay in the edited detail form after a successful edition"
+  description: "Indicates whether or not to stay in the edited detail form after a successful edition. Since `18.0.0` this value is respected whatever `editable-detail` is set to. See the [migration guide](https://ontimizeweb.github.io/docs/v18/migration-15-to-18/#20-o-form-closes-the-detail-after-saving)."
 },{
   name: "after-insert-mode",
   type: "new | detail | close",
@@ -148,7 +148,35 @@ attributes: [
   type: "string",
   default: "",
   required: "",
-  description: "Function to execute on query error"
+  description: "Function to execute when the query fails, either with an HTTP error or with an unsuccessful response. It receives the error or the `ServiceResponse`."
+},{
+  name: "query-function",
+  type: "(queryParams: OQueryParams) => Observable<ServiceResponse>",
+  default: "",
+  required: "",
+  since: "18.0.0",
+  description: "Function used to query the form data instead of calling `query-method` on the service"
+},{
+  name: "insert-function",
+  type: "(values: object, entity: string, sqlTypes?: object) => Observable<ServiceResponse>",
+  default: "",
+  required: "",
+  since: "18.0.0",
+  description: "Function used to insert the form data instead of calling `insert-method` on the service"
+},{
+  name: "update-function",
+  type: "(filter: object, values: object, entity: string, sqlTypes?: object) => Observable<ServiceResponse>",
+  default: "",
+  required: "",
+  since: "18.0.0",
+  description: "Function used to update the form data instead of calling `update-method` on the service"
+},{
+  name: "delete-function",
+  type: "(filter: object, entity: string, sqlTypes?: object) => Observable<ServiceResponse>",
+  default: "",
+  required: "",
+  since: "18.0.0",
+  description: "Function used to delete the record instead of calling `delete-method` on the service"
 },{
   name: "confirm-exit",
   type: "no | false | yes | true",
@@ -192,13 +220,20 @@ attributes: [
   required: "",
   description: "Indicates the position of the form toolbar"
 },{
+  name: "show-back-button",
+  type: "auto | yes | true | all | no | false | string",
+  default: "auto",
+  required: "",
+  since: "18.0.0",
+  description: "Visibility of the back button in the form toolbar: `auto` shows it when the form is a detail, `yes` always shows it and `no` never does. It also accepts the modes in which it is shown, separated by ';': `R` (initial), `I` (insert) and `U` (update)."
+},{
   name: "configure-service-args"
 },{
   name: "action-styles",
   type: "Record<string, OActionStyle>",
   default: "",
   required: "",
-  since: "18.0.0-next.7",
+  since: "18.0.0",
   description: "Configures the visual style (variant, importance, label) of the toolbar's built-in action buttons (insert, update, edit, delete, refresh, undo, cancel), keyed by the action's `attr`. See the [Action styles guide](/guide/action-styles/)."
 }]
 
@@ -232,6 +267,22 @@ outputs: [{
 },{
   name: "onDelete",
   description: "Event triggered when the data is removed"
+},{
+  name: "onLoadError",
+  type: "EventEmitter<any>",
+  description: "Event triggered when the query of the form data fails. It emits the HTTP error or the unsuccessful `ServiceResponse`. Available since `18.0.0`"
+},{
+  name: "onInsertError",
+  type: "EventEmitter<any>",
+  description: "Event triggered when the insertion fails. While it has a listener, the default error dialog is not shown. Available since `18.0.0`"
+},{
+  name: "onUpdateError",
+  type: "EventEmitter<any>",
+  description: "Event triggered when the update fails. While it has a listener, the default error dialog is not shown. Available since `18.0.0`"
+},{
+  name: "onDeleteError",
+  type: "EventEmitter<any>",
+  description: "Event triggered when the deletion fails. While it has a listener, the default error dialog is not shown. Available since `18.0.0`"
 },{
   name: "beforeInsertMode",
   description: "Event triggered before changing the form into insert mode"

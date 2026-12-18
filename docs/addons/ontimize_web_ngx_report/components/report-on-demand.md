@@ -287,7 +287,7 @@ If you need to use ISO formats in the table, you can modify the data that is sen
 
 ## Customizing the report on-demand service
 
-The service that sends the report on-demand requests to the backend (generating the report and loading the available functions) can be replaced using the injection token `O_REPORT_ON_DEMAND_SERVICE` (since *ontimize-web-ngx-report@18.0.0-next.1*). If no service is provided, `OReportService` is used for **OntimizeEE** backends and `JSONAPIReportService` for **JSON:API** backends.
+The service that sends the report on-demand requests to the backend (generating the report and loading the available functions) can be replaced using the injection token `O_REPORT_ON_DEMAND_SERVICE` (since *ontimize-web-ngx-report@18.0.0*). If no service is provided, `OReportService` is used for **OntimizeEE** backends and `JSONAPIReportService` for **JSON:API** backends.
 
 {: .note}
 > Do not confuse it with the `O_REPORT_SERVICE` injection token from `ontimize-web-ngx`, which provides the service that opens the report on-demand dialog from the `o-table` menu.

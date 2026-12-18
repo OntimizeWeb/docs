@@ -5,6 +5,7 @@ description: "Represents the default options for the input that can be configure
   iconColor?: OInputsColor,
   selectAllOnClick?: boolean,
   stringCase?: 'uppercase' | 'lowercase' | 'default';
+  subscriptSizing?: 'fixed' | 'dynamic';
 };
 </code></pre></div></div>
 "
@@ -18,5 +19,8 @@ attributes: [{
 },{
   name: "stringCase",
   description: "Show the characters always in uppercase, lowercase or by default, that is, in upper or lower case respecting how the text is entered"
+},{
+  name: "subscriptSizing",
+  description: "Space reserved under the fields for hints and errors: always one line (fixed) or only when there is a message to show (dynamic). Available since version 18.0.0"
 }]
 

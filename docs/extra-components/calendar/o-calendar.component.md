@@ -117,7 +117,7 @@ Both reuse the same event pill / custom `oCalendarEvent` template and tooltip as
 
 The day view always shows a header with the weekday and day number (today highlighted), regardless of `show-hours` — above the hourly grid when `show-hours="yes"`, or above the agenda list when `show-hours="no"`.
 
-A day with no events shows `empty-cell-text` (defaults to `···`) in place of the list; set it to `''` to show nothing.
+A day with no events is shown empty. To show a text in place of the list, set `empty-cell-text`, for example `empty-cell-text="···"`.
 
 ![Agenda mode with show-hours="no"](../../assets/images/extra-components/agenda/agenda-no-show-hours.png)
 

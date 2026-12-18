@@ -13,9 +13,9 @@ This section describes how **OntimizeWeb** parses, formats and displays dates, a
 
 ## Luxon, the default date engine
 
-Since version `18.0.0-next.10`, **OntimizeWeb** uses [Luxon](https://moment.github.io/luxon/){:target="_blank"} as its default date engine. [Moment.js](https://momentjs.com/){:target="_blank"}, the engine used in previous versions, is now **deprecated** but remains fully functional: it is still shipped as a dependency of the framework and can be re-activated for the whole application, a route or a component subtree (see [Selecting the date adapter](#selecting-the-date-adapter) below).
+Since version `18.0.0`, **OntimizeWeb** uses [Luxon](https://moment.github.io/luxon/){:target="_blank"} as its default date engine. [Moment.js](https://momentjs.com/){:target="_blank"}, the engine used in previous versions, is now **deprecated** but remains fully functional: it is still shipped as a dependency of the framework and can be re-activated for the whole application, a route or a component subtree (see [Selecting the date adapter](#selecting-the-date-adapter) below).
 
-To migrate the Moment.js code of an existing application, follow the [Moment.js to Luxon migration steps]({{ base_path }}/migration-15-to-18/#191-migrate-your-application-from-momentjs-to-luxon).
+To migrate the Moment.js code of an existing application, follow the [Moment.js to Luxon migration steps]({{ base_path }}/migration-15-to-18/#181-migrate-your-application-from-momentjs-to-luxon).
 
 The components affected by the date engine are:
 

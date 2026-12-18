@@ -131,7 +131,6 @@ Version 18 exposes a comprehensive set of runtime tokens that can be overridden 
 | `--o-bg-app-bar` | App bar / toolbar background |
 | `--o-bg-sidenav-overlay` | Sidenav overlay colour |
 | `--o-font-family` | Global font family |
-| `--o-input-icon-size` | Input icon size |
 
 ### Material 3 system tokens (`--mat-sys-*`)
 
@@ -157,11 +156,10 @@ Version 18 exposes a comprehensive set of runtime tokens that can be overridden 
 | **TypeScript** | ~4.9 | ~5.5 |
 | **Material Design** | M2 | M3 |
 | **Theming factory** | `o-mat-light-theme($primary, $accent, $warn, …)` | `o-mat-light-theme((primary: ..., density: ...))` |
-| **Colour tokens** | `--o-primary-*`, `--o-accent-*`, `--o-warn-*` | `--mat-sys-primary`, `--mat-sys-tertiary`, `--mat-sys-error` |
-| **Typography tokens** | `--o-font-body-1-size`, `--o-font-headline-*`, … | `--mat-sys-body-medium-size`, `--mat-sys-headline-small-size`, … |
 | **Icons font** | Material Icons (ligatura) | Material Symbols Outlined (variable) |
 | **flex-layout** | `@angular/flex-layout` | `o-flex-*` CSS utility classes |
 | **Bootstrap** | `AppModule` + `OntimizeWebModule.forRoot()` | `bootstrapApplication()` + `provideOntimizeWeb()` (recommended) |
 | **Guards** | Class-based (`AuthGuardService`) | Functional (`authGuard`, `permissionsGuard`) |
 | **Forms** | `UntypedFormGroup` / `UntypedFormControl` | `FormGroup<T>` / `FormControl<T>` (typed) |
 | **Standalone** | NgModule required | Components importable directly |
+| **`o-form` after saving** | The detail stays open | The detail closes, unless `stay-in-record-after-edit="yes"` ([details]({{ base_path }}/migration-15-to-18/#20-o-form-closes-the-detail-after-saving)) |

@@ -239,7 +239,7 @@ createSection = (index: number): Section => ({ name: '', questions: [] });
 createQuestion = (section: Section, index: number): Question => ({ text: '' });
 ```
 
-If `create-group` is not provided, the *add group* button stays disabled; the same goes for `create-item` and *add item*. Nothing throws at runtime.
+If `create-group` is not provided, the *add group* button is not shown; the same goes for `create-item` and *add item*. Nothing throws at runtime.
 
 ## Projected templates
 
@@ -314,6 +314,22 @@ The chrome renders the *add group*, *add item* and *remove* buttons (all real `<
 | `onItemAdded` / `onItemRemoved` | `{ group, item, groupIndex, itemIndex }` |
 | `onGroupMoved` | `{ group, previousIndex, currentIndex }` |
 | `onItemMoved` | `{ group, item, groupIndex, previousIndex, currentIndex }` |
+
+### Disabling an action completely
+
+To turn an action off for the whole editor, use these inputs. All of them default to `yes`:
+
+| Input | With `no` |
+|---|---|
+| `groups-addable` / `items-addable` | Hides the *add group* / *add item* button, even if `create-group` / `create-item` is provided |
+| `groups-removable` / `items-removable` | Hides the *remove* button of every group / item |
+
+```html
+<!-- Fixed groups: the user can only edit their items -->
+<o-collection-editor groups-addable="no" groups-removable="no" ...></o-collection-editor>
+```
+
+To block the removal of some rows only, use the predicates of the next section.
 
 ### Vetoing a removal
 
@@ -479,7 +495,7 @@ It is equally usable outside an `<o-form>`: it is a plain object, so a native fo
 
 ## Drag & drop and ordering
 
-Reordering is built on `@angular/cdk/drag-drop` and is on by default:
+Dragging is built on `@angular/cdk/drag-drop` and is on by default:
 
 ```html
 <o-collection-editor groups-draggable="yes" items-draggable="no" ...></o-collection-editor>
@@ -513,7 +529,16 @@ buildPayload(sections: Section[]): TemplateSection[] {
 
 ### Keyboard reordering
 
-The CDK provides no keyboard equivalent for dragging, so whenever `groups-draggable` / `items-draggable` are active the component also renders *move up* / *move down* actions on every row. They run exactly the same logic as a drop (same array move, same emitted value, same output) and the result is announced through an `aria-live` region, so reordering is usable without a pointer. Both the drag handles and these actions are disabled while the editor is disabled or read-only, and while a row has a removal in flight.
+The CDK provides no keyboard equivalent for dragging, so the component also renders *move up* / *move down* actions on every row. `groups-sortable` and `items-sortable` (both `yes` by default) control whether they are shown, independently of `groups-draggable` / `items-draggable`, so you can offer only one of the two mechanisms:
+
+```html
+<!-- Reorder with the buttons only, without dragging -->
+<o-collection-editor groups-draggable="no" items-draggable="no" ...></o-collection-editor>
+```
+
+To fix the order completely, set both `*-draggable` and `*-sortable` to `no`.
+
+These actions run exactly the same logic as a drop (same array move, same emitted value, same output) and the result is announced through an `aria-live` region, so reordering is usable without a pointer. Both the drag handles and these actions are disabled while the editor is disabled or read-only, and while a row has a removal in flight.
 
 ## Action styles
 

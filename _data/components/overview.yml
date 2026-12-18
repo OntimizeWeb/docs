@@ -95,6 +95,12 @@ attributes: [{
   type: "no | false | yes | true",
   default : "no",
   description : "Select all the text when clicking on an input"
+},{
+  name: "subscriptSizing",
+  type: "fixed | dynamic",
+  default : "fixed",
+  since: "18.0.0",
+  description : "Space reserved under the field for hints and errors: `fixed` always reserves one line, `dynamic` only takes it up when there is a message to show. The default is `dynamic` when errors use the `lite` type (`O_MAT_ERROR_OPTIONS`)."
 }]
 
 

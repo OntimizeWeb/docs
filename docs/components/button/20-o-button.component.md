@@ -122,7 +122,7 @@ nav_order: 1
 
   `label` is resolved with `oTranslate`, so it accepts either a literal string or a translation key. When a button is projected inside an `o-table` / `o-grid` / `o-list` / `o-tree` / `o-form`, or configured through `O_ACTION_STYLES_CONFIG`, an unset `label` (as well as `variant` and `importance`) falls back to whatever the host resolves for that button's `attr` — see the [Action styles guide]({{ base_path }}/guide/action-styles/).
 
-  Since `18.0.0-next.9`, `aria-label` sets the accessible name read by screen readers — particularly important on icon-only buttons, which otherwise have no visible text. When not set, it falls back to `label`, then `attr`, then the icon name.
+  Since `18.0.0`, `aria-label` sets the accessible name read by screen readers — particularly important on icon-only buttons, which otherwise have no visible text. When not set, it falls back to `label`, then `attr`, then the icon name.
 
 ## Handling clicks
 

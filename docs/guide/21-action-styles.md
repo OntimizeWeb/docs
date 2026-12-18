@@ -13,7 +13,7 @@ This section describes the unified system for configuring the visual style of ac
 
 ## The `OActionStyle` model
 
-Since version `18.0.0-next.7`, actions are described **semantically** instead of picking a Material button directive and colour one by one:
+Since version `18.0.0`, actions are described **semantically** instead of picking a Material button directive and colour one by one:
 
 ```typescript
 type OActionVariant    = 'outline' | 'flat' | 'basic' | 'raised' | 'icon' | 'fab' | 'mini-fab';
@@ -22,7 +22,7 @@ type OActionImportance = 'primary' | 'warn' | 'default';
 interface OActionStyle {
   variant?: OActionVariant;       // button shape (default: 'outline')
   importance?: OActionImportance; // semantic relevance (default: 'default')
-  label?: string;                 // button text — literal or translation key (since 18.0.0-next.10)
+  label?: string;                 // button text — literal or translation key
 }
 ```
 

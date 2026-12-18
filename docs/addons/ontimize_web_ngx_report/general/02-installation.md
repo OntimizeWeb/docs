@@ -19,7 +19,7 @@ npm install ontimize-web-ngx-report --save
 
 | ontimize-web-ngx-report | ontimize-web-ngx | Angular | ngx-extended-pdf-viewer |
 |---|---|---|---|
-| 18.0.0-next.0+ | ^18.0.0-next.0 | ^18.2.0 | ^21.0.0 |
+| 18.0.0+ | ^18.0.0 | ^18.2.0 | ^21.0.0 |
 
 > **Breaking changes in v18**:
 > - `@angular/flex-layout` and `@ngbracket/ngx-layout` removed. Use `o-flex-*` CSS classes.

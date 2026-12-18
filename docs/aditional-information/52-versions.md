@@ -31,13 +31,13 @@ In this section you can check the different releases of **OntimizeWeb** and its 
     </thead>
     <tbody>
     <tr>
-        <td>18.0.0-next.21</td>
-        <td>18.0.0-next.0</td>
-        <td>18.0.0-next.0</td>
-        <td>18.0.0-next.0</td>
-        <td>18.0.0-next.0</td>
-        <td>18.0.0-next.1</td>
-        <td>18.0.0-next.5</td>
+        <td>18.0.0</td>
+        <td>18.0.0</td>
+        <td>18.0.0</td>
+        <td>18.0.0</td>
+        <td>18.0.0</td>
+        <td>18.0.0</td>
+        <td>18.0.0</td>
     </tr>
     </tbody>
 </table>

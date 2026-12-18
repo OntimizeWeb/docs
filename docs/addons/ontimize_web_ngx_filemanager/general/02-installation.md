@@ -19,7 +19,7 @@ npm install ontimize-web-ngx-filemanager --save
 
 | ontimize-web-ngx-filemanager | ontimize-web-ngx | Angular |
 |---|---|---|
-| 18.0.0-next.0+ | ^18.0.0-next.0 | ^18.2.0 |
+| 18.0.0+ | ^18.0.0 | ^18.2.0 |
 
 > **Breaking change**: `@angular/flex-layout` has been removed. Replace `fxLayout`/`fxFlex` template attributes with `o-flex-*` CSS utility classes.
 
