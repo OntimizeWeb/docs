@@ -42,7 +42,7 @@ Added Angular 18 compatibility table:
 
 | ontimize-web-ngx | filemanager | map | charts | gallery | report | extra-components |
 |---|---|---|---|---|---|---|
-| 18.0.0-next.21 | 18.0.0-next.0 | 18.0.0-next.0 | 18.0.0-next.0 | 18.0.0-next.0 | 18.0.0-next.1 | 18.0.0-next.5 |
+| 18.0.0 | 18.0.0 | 18.0.0 | 18.0.0 | 18.0.0 | 18.0.0 | 18.0.0 |
 
 Angular 15 table: added `15.9.2` / `15.9.1` rows and keycloak `15.1.3`; removed six duplicated rows (`15.5.1`–`15.4.1`) and fixed the `rowspan` values.
 
@@ -73,7 +73,7 @@ Angular 15 table: added `15.9.2` / `15.9.1` rows and keycloak `15.1.3`; removed 
 - `@angular/flex-layout` removal noted as breaking change
 
 ### `docs/addons/ontimize_web_ngx_filemanager/general/00-doc-overview.md`
-- Added v18 requirements note: `ontimize-web-ngx ^18.0.0-next.0`, Angular `^18.2.0`, `OFileManagerTableComponent` standalone, `OTableSkeletonComponent` replaces `OTableSkeletonExtendedComponent`
+- Added v18 requirements note: `ontimize-web-ngx ^18.0.0`, Angular `^18.2.0`, `OFileManagerTableComponent` standalone, `OTableSkeletonComponent` replaces `OTableSkeletonExtendedComponent`
 
 ### `docs/addons/ontimize_web_ngx_filemanager/general/02-installation.md`
 - Compatibility table updated
@@ -82,7 +82,7 @@ Angular 15 table: added `15.9.2` / `15.9.1` rows and keycloak `15.1.3`; removed 
 
 ### `docs/addons/ontimize_web_ngx_report/general/00-doc-overview.md`
 - Fixed GitHub link: `tree/main.15.x` → `tree/18.x.x`
-- Added v18 requirements note: `ontimize-web-ngx ^18.0.0-next.0`, Angular `^18.2.0`, `ngx-extended-pdf-viewer ^21.0.0`, all 10 components standalone, icons migrated to Material Symbols Outlined
+- Added v18 requirements note: `ontimize-web-ngx ^18.0.0`, Angular `^18.2.0`, `ngx-extended-pdf-viewer ^21.0.0`, all 10 components standalone, icons migrated to Material Symbols Outlined
 
 ### `docs/addons/ontimize_web_ngx_report/general/02-installation.md`
 - Compatibility table updated with `ngx-extended-pdf-viewer ^21.0.0`
@@ -91,7 +91,7 @@ Angular 15 table: added `15.9.2` / `15.9.1` rows and keycloak `15.1.3`; removed 
 - Added `angular.json` assets configuration snippet
 
 ### `docs/addons/ontimize_web_ngx_gallery/general/00-doc-overview.md`
-- Added v18 requirements note: `ontimize-web-ngx ^18.0.0-next.0`, Angular `^18.2.0`, standalone gallery components, Material 3 `--o-bg-*` token theming
+- Added v18 requirements note: `ontimize-web-ngx ^18.0.0`, Angular `^18.2.0`, standalone gallery components, Material 3 `--o-bg-*` token theming
 
 ### `docs/addons/ontimize_web_ngx_gallery/general/02-installation.md`
 - Compatibility table updated
