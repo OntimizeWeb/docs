@@ -156,11 +156,12 @@ You can define custom tooltip templates to format the displayed data.
 
 *HTML*
 
+{% raw %}
 ```html
 <o-chart #lineChartBasic type="line" x-label="Time" y-label="Amount (€)" entity="EMovements" x-axis="DATE_" show-tooltip="true" y-axis="MOVEMENT"
       x-data-type="time" [color]="colorScheme" (onActivate)="activate($event)" (onSelect)="activate($event)">
       <ng-template #tooltip let-model="model">
-        <strong>Date:</strong> {{model?.name | oMoment : dateArgs}}<br>
+        <strong>Date:</strong> {{model?.name | oLuxon : dateArgs}}<br>
         <strong>Value:</strong> {{model?.value | oCurrency : currencyArgs}}
       </ng-template>
       <ng-template #seriesTooltip let-model="model">
@@ -168,6 +169,7 @@ You can define custom tooltip templates to format the displayed data.
       </ng-template>
 </o-chart>
 ```
+{% endraw %}
 
 #### Adding Interactivity
 
@@ -183,7 +185,7 @@ currencyArgs: ICurrencyPipeArgument = {
     thousandSeparator: '.',
     decimalSeparator: ',',
   };
-dateArgs: IMomentPipeArgument = { format: 'DD/MM/YYYY' };
+dateArgs: ILuxonPipeArgument = { format: 'dd/MM/yyyy' };
 
 activate(event: any) {
   console.log("Tooltip activated:", event);

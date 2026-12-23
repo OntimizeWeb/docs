@@ -1,5 +1,5 @@
 directive: "o-collection-editor"
-version: "18.0.0-next.5"
+version: "18.0.0"
 
 apiTitle: "OCollectionEditorComponent"
 inheritedAttributes:
@@ -55,14 +55,14 @@ attributes:
       type: "(index: number) => G",
       default: "",
       required: "",
-      description: "Builds a brand new group. While it is not provided the \"add group\" button stays disabled instead of failing at runtime.",
+      description: "Builds a brand new group. While it is not provided the \"add group\" button is not shown.",
     },
     {
       name: "create-item",
       type: "(group: G, index: number) => I",
       default: "",
       required: "",
-      description: "Builds a brand new item for a group. While it is not provided the \"add item\" button stays disabled.",
+      description: "Builds a brand new item for a group. While it is not provided the \"add item\" button is not shown.",
     },
     {
       name: "can-remove-group",
@@ -139,14 +139,56 @@ attributes:
       type: "no | false | yes | true",
       default: "yes",
       required: "",
-      description: "Enables reordering groups, both by dragging the group handle and through the keyboard move up/down alternative. Items are never dragged between groups.",
+      description: "Enables reordering groups by dragging the group handle. It does not affect the move up/down buttons, see `groups-sortable`. Items are never dragged between groups.",
     },
     {
       name: "items-draggable",
       type: "no | false | yes | true",
       default: "yes",
       required: "",
-      description: "Enables reordering items inside their own group, both by dragging the item handle and through the keyboard move up/down alternative.",
+      description: "Enables reordering items inside their own group by dragging the item handle. It does not affect the move up/down buttons, see `items-sortable`.",
+    },
+    {
+      name: "groups-sortable",
+      type: "no | false | yes | true",
+      default: "yes",
+      required: "",
+      description: "Shows the move up/down buttons of each group, the keyboard alternative to dragging. It is independent of `groups-draggable`.",
+    },
+    {
+      name: "items-sortable",
+      type: "no | false | yes | true",
+      default: "yes",
+      required: "",
+      description: "Shows the move up/down buttons of each item, the keyboard alternative to dragging. It is independent of `items-draggable`.",
+    },
+    {
+      name: "groups-addable",
+      type: "no | false | yes | true",
+      default: "yes",
+      required: "",
+      description: "Allows adding groups. Set it to `no` to hide the add group button even if `create-group` is provided.",
+    },
+    {
+      name: "items-addable",
+      type: "no | false | yes | true",
+      default: "yes",
+      required: "",
+      description: "Allows adding items. Set it to `no` to hide the add item button even if `create-item` is provided.",
+    },
+    {
+      name: "groups-removable",
+      type: "no | false | yes | true",
+      default: "yes",
+      required: "",
+      description: "Allows removing groups. Set it to `no` to hide the remove button of every group; to block only some of them use `can-remove-group`.",
+    },
+    {
+      name: "items-removable",
+      type: "no | false | yes | true",
+      default: "yes",
+      required: "",
+      description: "Allows removing items. Set it to `no` to hide the remove button of every item; to block only some of them use `can-remove-item`.",
     },
     {
       name: "title",

@@ -9,7 +9,7 @@ nav_order: 13
 {% include base_path %}
 {% include toc %}
 
-Since `18.0.0-next.13`, **OntimizeWeb** has official, library-wide support for `data-testid`, for E2E test frameworks such as Playwright or Cypress.
+Since `18.0.0`, **OntimizeWeb** has official, library-wide support for `data-testid`, for E2E test frameworks such as Playwright or Cypress.
 
 ## Design principle
 

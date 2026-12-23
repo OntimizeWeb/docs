@@ -13,7 +13,7 @@ nav_order: 1
 
 The **Ontimize Web Charts** is an implementation of the [swimlane ngx-charts](https://www.npmjs.com/package/@swimlane/ngx-charts){:target="_blank"} library integrated with [OntimizeWeb](https://github.com/OntimizeWeb/ontimize-web-ngx/tree/18.x.x){:target="_blank"}.
 
-From version **18.0.0**, the library requires `ontimize-web-ngx ^18.0.0-next.0`, Angular `^18.2.0` and `luxon ^3.4.0`. Both `OChartComponent` and `OChartOnDemandComponent` are now **standalone**. See the [installation guide]({{ base_path }}/charts/installation/) for details.
+From version **18.0.0**, the library requires `ontimize-web-ngx ^18.0.0`, Angular `^18.2.0` and `luxon ^3.7.2`. Both `OChartComponent` and `OChartOnDemandComponent` are now **standalone**. See the [installation guide]({{ base_path }}/charts/installation/) for details.
 
 Below you can see a list with all available chart types:
 

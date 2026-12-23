@@ -19,7 +19,7 @@ npm install ontimize-web-ngx-gallery --save
 
 | ontimize-web-ngx-gallery | ontimize-web-ngx | Angular |
 |---|---|---|
-| 18.0.0-next.0+ | ^18.0.0-next.0 | ^18.2.0 |
+| 18.0.0+ | ^18.0.0 | ^18.2.0 |
 
 > **Breaking changes in v18**:
 > - `@angular/flex-layout` removed. Layout is now handled with `o-flex-*` CSS classes.

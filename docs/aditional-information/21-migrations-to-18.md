@@ -18,25 +18,19 @@ This guide covers the steps required to migrate a consumer project from **ontimi
 
 ## Breaking changes at a glance
 
-Quick reference for every breaking change shipped between **ontimize-web-ngx** 15 and 18 (pre-release versions `18.0.0-next.0` through `18.0.0-next.10`). Find your case, then follow the **Details** link for the full explanation.
+Quick reference for every breaking change between **ontimize-web-ngx** 15 and 18. Find your case, then follow the **Details** link for the full explanation.
 
-| Version | Change | Details |
-|---|---|---|
-| `next.2` | `o-mat-light-theme()` / `o-mat-dark-theme()` take a single M3 config map; positional args and M2 palettes are rejected. | [3.1 Update the styles import](#31-update-the-styles-import-in-stylesscss) |
-| `next.2` | `--o-primary-*`, `--o-accent-*`, `--o-warn-*` (and their `-contrast-*` variants) tokens no longer emitted. | [Token equivalences for removed colour tokens](#token-equivalences-for-removed-colour-tokens) |
-| `next.3` | `--o-button-height` removed — button heights now come exclusively from Material's density tokens. | [Removed button token equivalences](#removed-button-token-equivalences) |
-| `next.3` | Per-level typography tokens removed (`--o-font-<level>-size` / `-line-height` / `-weight`). | [Removed typography token equivalences](#removed-typography-token-equivalences) |
-| `next.4` | Custom components can no longer take `OFormComponent` as a constructor parameter. | [14. Custom components extending Ontimize form base classes](#14-custom-components-extending-ontimize-form-base-classes) |
-| `next.4` | `--o-input-icon-size` removed — input icon size is hardcoded to `20px`. | [Removed icon sizing token](#removed-icon-sizing-token) |
-| `next.4` | `oxygen` theme no longer sets custom font sizes/weights. | [Other typography changes](#other-typography-changes) |
-| `next.4` | Forced `html { font-size: 14px }` override removed. | [Other typography changes](#other-typography-changes) |
-| `next.4` | Hardcoded `'Noto Sans'` font-family fallback replaced by `system-ui, sans-serif`. | [Other typography changes](#other-typography-changes) |
-| `next.9` | `o-action--importance-*` CSS classes renamed to `o-button--importance-*`. | [15. Renamed action and button CSS classes](#15-renamed-action-and-button-css-classes) |
-| `next.10` | `o-daterange-legacy-input` removed entirely (was already deprecated). | [16. Removed o-daterange-legacy-input component](#16-removed-o-daterange-legacy-input-component) |
-| `next.0` (documented in `next.10`) | Custom SVG icon sprite shrank from ~45 to 10 icons — unrecognised `svgIcon="ontimize:X"` names silently render an empty icon. | [17. Reduced Material Symbols icon set](#17-reduced-material-symbols-icon-set-custom-svg-icons) |
-| `next.10` | `row-height` and the legacy `dense` attribute no longer affect table/list/grid row height. | [18. Row height now follows theme density](#18-row-height-now-follows-theme-density) |
-| `next.10` | Luxon replaces Moment.js as the default date engine. | [19. Date engine: Luxon is now the default](#19-date-engine-luxon-is-now-the-default) |
-| `next.10` | New `label` field on `OActionStyle`; the `o-form` toolbar's accept button now shows mode-dependent text instead of always `'INSERT'`. | [20. Action label configuration (`label` field)](#20-action-label-configuration-label-field) |
+| Change | Details |
+|---|---|
+| `o-mat-light-theme()` / `o-mat-dark-theme()` take a single M3 config map; positional args and M2 palettes are rejected. | [3.1 Update the styles import](#31-update-the-styles-import-in-stylesscss) |
+| Custom components can no longer take `OFormComponent` as a constructor parameter. | [14. Custom components extending Ontimize form base classes](#14-custom-components-extending-ontimize-form-base-classes) |
+| `o-daterange-legacy-input` removed entirely (was already deprecated). | [15. Removed o-daterange-legacy-input component](#15-removed-o-daterange-legacy-input-component) |
+| Custom SVG icon sprite shrank from ~45 to 10 icons — unrecognised `svgIcon="ontimize:X"` names silently render an empty icon. | [16. Reduced Material Symbols icon set](#16-reduced-material-symbols-icon-set-custom-svg-icons) |
+| `row-height` and the legacy `dense` attribute no longer affect table/list/grid row height. | [17. Row height now follows theme density](#17-row-height-now-follows-theme-density) |
+| Luxon replaces Moment.js as the default date engine. | [18. Date engine: Luxon is now the default](#18-date-engine-luxon-is-now-the-default) · [18.1 Migrate from Moment.js to Luxon](#181-migrate-your-application-from-momentjs-to-luxon) |
+| The `o-form` toolbar's accept button always shows `'SAVE'` instead of `'INSERT'`. The text of every built-in action can be configured. | [19. Action label configuration (`label` field)](#19-action-label-configuration-label-field) |
+| `o-form` closes the detail after a successful update; it used to stay open on almost every form. | [20. `o-form` closes the detail after saving](#20-o-form-closes-the-detail-after-saving) |
+| `o-date-input`'s `getValue()` returns the stored value as is; a `Date` is no longer converted into a timestamp. | [21. `o-date-input`: `getValue()` no longer converts a `Date`](#21-o-date-input-getvalue-no-longer-converts-a-date) |
 
 ---
 
@@ -215,61 +209,6 @@ The framework emits **Material 3** tokens (`--mat-sys-*`, `--mdc-*`) and complem
 - Foreground: `--o-fg-text`, `--o-fg-secondary-text`, `--o-fg-divider`, `--o-fg-icon`, `--o-fg-disabled`
 - Background: `--o-bg-card`, `--o-bg-background`, `--o-bg-level-0`, `--o-bg-level-1`, `--o-bg-app-bar`
 - Typography: `--o-font-family`
-
-> The tokens `--o-primary-*`, `--o-accent-*`, `--o-warn-*` are **no longer emitted** in v18. Use `--mat-sys-primary`, `--mat-sys-tertiary`, `--mat-sys-error` instead.
-
-#### Removed typography token equivalences
-
-| Removed token | M3 equivalent |
-|---|---|
-| `--o-font-body-1-size` | `--mat-sys-body-medium-size` |
-| `--o-font-body-1-line-height` | `--mat-sys-body-medium-line-height` |
-| `--o-font-body-2-size` | `--mat-sys-body-small-size` |
-| `--o-font-subtitle-1-size` | `--mat-sys-title-medium-size` |
-| `--o-font-subtitle-2-size` | `--mat-sys-title-small-size` |
-| `--o-font-headline-5-size` | `--mat-sys-headline-small-size` |
-| `--o-font-headline-6-size` | `--mat-sys-title-large-size` |
-| `--o-font-caption-size` | `--mat-sys-label-small-size` |
-| `--o-font-button-size` | `--mat-sys-label-large-size` |
-
-#### Other typography changes
-
-Related changes shipped alongside the token removal above, all in `18.0.0-next.4`:
-
-- The `oxygen` theme no longer sets custom font sizes/weights — its whole type scale now inherits from the M3 system tokens, same as the removals in the table above.
-- The `html { font-size: 14px; }` override was removed from `typography.scss`. The base font size is no longer forced — Material and the browser manage the type scale.
-- `font-family` on `html` is now driven exclusively by `--o-font-family`, emitted dynamically from the theme's typography config. The hardcoded `'Noto Sans'` fallback was replaced by `system-ui, sans-serif`.
-
-#### Removed button token equivalences
-
-| Removed token | MDC / M3 equivalent |
-|---|---|
-| `--o-button-height` | `--mdc-text-button-container-height` |
-| `--o-button-height` | `--mdc-filled-button-container-height` |
-| `--o-button-height` | `--mdc-protected-button-container-height` |
-| `--o-button-height` | `--mdc-outlined-button-container-height` |
-| `--o-button-height` (button-toggle) | `--mat-standard-button-toggle-height` |
-
-#### Removed icon sizing token
-
-`--o-input-icon-size` was **removed** in `18.0.0-next.4`. Input prefix/suffix icon size is no longer configurable through a CSS custom property — it is now hardcoded to `20px` in the component styles.
-
-#### Token equivalences for removed colour tokens
-
-| Removed token | M3 equivalent |
-|---|---|
-| `--o-primary-500` | `--mat-sys-primary` |
-| `--o-primary-contrast-500` | `--mat-sys-on-primary` |
-| `--o-primary-50` / `-100` | `--mat-sys-primary-container` |
-| `--o-primary-800` / `-900` | `--mat-sys-on-primary-container` |
-| `--o-accent-500` | `--mat-sys-tertiary` |
-| `--o-accent-contrast-500` | `--mat-sys-on-tertiary` |
-| `--o-accent-100` | `--mat-sys-tertiary-container` |
-| `--o-accent-800` | `--mat-sys-on-tertiary-container` |
-| `--o-warn-500` | `--mat-sys-error` |
-| `--o-warn-contrast-500` | `--mat-sys-on-error` |
-
-The remaining tokens `--o-bg-*`, `--o-fg-*` and `--o-font-family` **are unchanged**.
 
 ### 3.3 Update the icon font in `index.html`
 
@@ -543,15 +482,23 @@ new FormGroup({ name: new FormControl('') });
 [ ] npm uninstall @angular/flex-layout (if applicable)
 [ ] styles.scss: update import to ontimize-style (no .v18 suffix)
 [ ] styles.scss: update factory call to config-map form (primary: mat.$...-palette)
-[ ] SCSS: replace --o-primary-*/--o-accent-*/--o-warn-* with --mat-sys-* equivalents
-[ ] SCSS: replace --o-button-height and --o-font-* tokens with --mdc-*/--mat-sys-* equivalents
 [ ] index.html: switch to Material Symbols Outlined
 [ ] index.html: remove old Material Icons font link
 [ ] main.ts: migrate to bootstrapApplication() + provideOntimizeWeb() (optional)
 [ ] Guards: use authGuard/permissionsGuard functional guards
 [ ] SCSS custom styles: replace mat.m2-get-color-from-palette()
-    with var(--mat-sys-primary) / var(--o-fg-*) / var(--o-font-*)
-[ ] Smoke test: form, table, list, grid, sidenav
+    with var(--mat-sys-primary) / var(--o-fg-*) / var(--o-font-family)
+[ ] Dates: npm install @angular/material-luxon-adapter@^18.2.0
+    (only when installing with --legacy-peer-deps)
+[ ] Dates: translate custom format tokens from Moment.js to Luxon
+    (DD/MM/YYYY → dd/MM/yyyy, L → D, LL → DD)
+[ ] Dates: oMoment → oLuxon, MomentService → LuxonService,
+    moment() → DateTime, [date-class] callbacks receive a DateTime
+[ ] Forms: add stay-in-record-after-edit="yes" to the o-form details that
+    must stay open after saving
+[ ] Dates: review code that expects a number from the getValue() of
+    an o-date-input with value-type="date"
+[ ] Smoke test: form, table, list, grid, sidenav, date inputs
 ```
 
 ---
@@ -783,7 +730,7 @@ $theme: ontimize-style.o-mat-light-theme((
 
 ## 14. Custom components extending Ontimize form base classes
 
-Since `18.0.0-next.4`, Ontimize input components no longer accept `OFormComponent` as a constructor parameter. This only affects projects with **custom components** that extend `OFormDataComponent`, `OFormServiceComponent` or `OBooleanFormDataComponent` — most consumers of the framework's built-in components are unaffected.
+Since `18.0.0`, Ontimize input components no longer accept `OFormComponent` as a constructor parameter. This only affects projects with **custom components** that extend `OFormDataComponent`, `OFormServiceComponent` or `OBooleanFormDataComponent` — most consumers of the framework's built-in components are unaffected.
 
 **Before:**
 ```typescript
@@ -813,25 +760,9 @@ The form context is now resolved automatically inside the base class through `in
 
 ---
 
-## 15. Renamed action and button CSS classes
+## 15. Removed `o-daterange-legacy-input` component
 
-Since `18.0.0-next.9`, the shared "action importance" CSS classes defined in `o-button-theme.scss` have been renamed:
-
-| Before | After |
-|---|---|
-| `o-action--importance-primary` | `o-button--importance-primary` |
-| `o-action--importance-warn` | `o-button--importance-warn` |
-| `o-action--importance-default` | `o-button--importance-default` |
-
-These classes are applied by `o-button`, `o-table-button`, the `o-form` toolbar, `o-service-component` and the framework's own dialogs. If your application's stylesheets or templates reference the old `o-action--importance-*` names directly, rename them to `o-button--importance-*`.
-
-> The unrelated `o-action--filled-default` class is **not** affected by this rename.
-
----
-
-## 16. Removed `o-daterange-legacy-input` component
-
-Since `18.0.0-next.10`, the already-deprecated `o-daterange-legacy-input` component (`ODateRangeLegacyInputComponent`, and its module, directive and picker) has been **removed** from the framework entirely.
+Since `18.0.0`, the already-deprecated `o-daterange-legacy-input` component (`ODateRangeLegacyInputComponent`, and its module, directive and picker) has been **removed** from the framework entirely.
 
 **Before:**
 ```html
@@ -847,9 +778,9 @@ Since `18.0.0-next.10`, the already-deprecated `o-daterange-legacy-input` compon
 
 ---
 
-## 17. Reduced Material Symbols icon set (custom SVG icons)
+## 16. Reduced Material Symbols icon set (custom SVG icons)
 
-The Material Symbols Outlined migration (`18.0.0-next.0`, see [3.3 Update the icon font in index.html](#33-update-the-icon-font-in-indexhtml)) shrank the framework's custom SVG icon sprite (`assets/svg/ontimize-icon-set.svg`) from ~45 icons down to 10. This was not documented until `18.0.0-next.10` — if your application references one of the removed names, it has been **silently rendering an empty icon since `next.0`**, with no console error.
+The Material Symbols Outlined migration (see [3.3 Update the icon font in index.html](#33-update-the-icon-font-in-indexhtml)) shrank the framework's custom SVG icon sprite (`assets/svg/ontimize-icon-set.svg`) from ~45 icons down to 10. If your application references one of the removed names, it **silently renders an empty icon**, with no console error.
 
 ### Icons still in the sprite
 
@@ -883,9 +814,9 @@ The currency icons were replaced internally by `o-currency-input`'s own `currenc
 
 ---
 
-## 18. Row height now follows theme density
+## 17. Row height now follows theme density
 
-Since `18.0.0-next.10`, `o-table`, `o-list` and `o-grid`'s `row-height` input (`small | medium | large`) and the legacy `dense` attribute of `mat-list` / `mat-selection-list` no longer have any visual effect — Material's MDC-based components dropped support for them.
+Since `18.0.0`, `o-table`, `o-list` and `o-grid`'s `row-height` input (`small | medium | large`) and the legacy `dense` attribute of `mat-list` / `mat-selection-list` no longer have any visual effect — Material's MDC-based components dropped support for them.
 
 Row height is now controlled by the theme's **density** instead:
 
@@ -905,9 +836,9 @@ Row height is now controlled by the theme's **density** instead:
 
 ---
 
-## 19. Date engine: Luxon is now the default
+## 18. Date engine: Luxon is now the default
 
-Since `18.0.0-next.10`, [Luxon](https://moment.github.io/luxon/){:target="_blank"} is the framework's **default** date engine, replacing Moment.js. Moment.js is now **deprecated** (not removed) — `MomentService`, `OMomentPipe` and `OntimizeMomentDateAdapter` remain fully functional if you explicitly select the moment adapter.
+Since `18.0.0`, [Luxon](https://moment.github.io/luxon/){:target="_blank"} is the framework's **default** date engine, replacing Moment.js. Moment.js is now **deprecated** (not removed) — `MomentService`, `OMomentPipe` and `OntimizeMomentDateAdapter` remain fully functional if you explicitly select the moment adapter.
 
 This is breaking in two ways:
 
@@ -918,21 +849,197 @@ A new `O_DATE_ADAPTER` injection token and the `provideODateAdapter('luxon' | 'm
 
 See the [Date handling guide]({{ base_path }}/guide/date-handling/) for the full format-token table, the `date-class` details and `provideODateAdapter` examples.
 
+### 18.1 Migrate your application from Moment.js to Luxon
+
+The framework's own date components need no changes: if you never customised a date format, they keep working with their localized default format, now resolved by Luxon. The steps below cover the Moment.js code **in your own application** — custom formats, pipes, services, callbacks and direct `moment` calls.
+
+If you cannot migrate everything at once, keep Moment.js in part of the application with `provideODateAdapter('moment')` — it accepts any injector scope (the whole application, a route or a component subtree) — and migrate one section at a time:
+
+```typescript
+// Only the routes under 'legacy' keep the Moment.js behaviour
+{
+  path: 'legacy',
+  providers: [provideODateAdapter('moment')],
+  loadChildren: () => import('./legacy/legacy.routes').then(m => m.LEGACY_ROUTES)
+}
+```
+
+This is a transition mechanism, not a long-term option: the whole Moment.js API of the framework is deprecated.
+
+#### Step 1 — Install the dependencies
+
+`luxon` and `moment` are dependencies of `ontimize-web-ngx` and are installed automatically. `@angular/material-luxon-adapter` is a **peerDependency**: npm installs it automatically unless you use `--legacy-peer-deps`. In that case, add it to your project, or the build fails with `TS2307: Cannot find module '@angular/material-luxon-adapter'`:
+
+```bash
+npm install @angular/material-luxon-adapter@^18.2.0
+```
+
+If your own code imports Luxon, declare it as a direct dependency and add its typings (Luxon does not ship its own):
+
+```bash
+npm install luxon@^3.7.2
+npm install --save-dev @types/luxon
+```
+
+#### Step 2 — Translate the date format tokens
+
+Every format input is now interpreted with Luxon tokens:
+
+- `format` in `o-date-input`, `o-daterange-input`, `o-table-cell-editor-date`, `o-table-cell-renderer-date`, `o-table-cell-renderer-time`, `o-combo-renderer-date` and `o-list-picker-renderer-date` (and `o-table-column` with `type="date"`).
+- `value-format` and `date-format` in `o-time-input`, and `date-format` in `o-table-cell-editor-time`.
+- Format strings in your TypeScript code: constants, custom `MAT_DATE_FORMATS`, arguments to `parseDate()` or to the date pipe.
+
+```diff
+- <o-date-input attr="BIRTHDATE" format="DD/MM/YYYY"></o-date-input>
++ <o-date-input attr="BIRTHDATE" format="dd/MM/yyyy"></o-date-input>
+
+- <o-table-column attr="START_DATE" type="date" format="LL"></o-table-column>
++ <o-table-column attr="START_DATE" type="date" format="DD"></o-table-column>
+```
+
+Most common equivalences:
+
+| Meaning | Moment.js | Luxon |
+|---|---|---|
+| Localized short date | `L` | `D` |
+| Localized long date | `LL` | `DD` |
+| Localized time | `LT` | `t` |
+| Day of month (1 / 01) | `D` / `DD` | `d` / `dd` |
+| Weekday name (Mon / Monday) | `ddd` / `dddd` | `EEE` / `EEEE` |
+| Month (01 / Jan / January) | `MM` / `MMM` / `MMMM` | `MM` / `MMM` / `MMMM` |
+| Year (26 / 2026) | `YY` / `YYYY` | `yy` / `yyyy` |
+| Hour, minute, second | `HH` / `hh`, `mm`, `ss` | `HH` / `hh`, `mm`, `ss` |
+| Meridiem | `a` / `A` | `a` |
+| Literal text | `[T]` | `'T'` |
+
+> A Moment.js format left untranslated does **not** throw an error — it renders a wrong value. For example, Luxon reads `DD` as the localized date and `L` as the month number. Check the full [Luxon table of tokens](https://moment.github.io/luxon/#/formatting?id=table-of-tokens){:target="_blank"}.
+
+#### Step 3 — Replace the `oMoment` pipe with `oLuxon`
+
+`oLuxon` takes the same `{ format }` argument as `oMoment`, with Luxon tokens:
+
+{% raw %}
+```diff
+- {{ order.date | oMoment:{ format: 'DD/MM/YYYY' } }}
++ {{ order.date | oLuxon:{ format: 'dd/MM/yyyy' } }}
+```
+{% endraw %}
+
+In standalone components, import `OLuxonPipe` instead of `OMomentPipe`:
+
+```diff
+- import { OMomentPipe } from 'ontimize-web-ngx';
++ import { OLuxonPipe } from 'ontimize-web-ngx';
+
+  @Component({
+    standalone: true,
+-   imports: [OMomentPipe],
++   imports: [OLuxonPipe],
+    ...
+  })
+```
+
+The argument interface `IMomentPipeArgument` is replaced by `ILuxonPipeArgument`.
+
+#### Step 4 — Replace `MomentService` with `LuxonService`
+
+`LuxonService` has the same API as `MomentService` (`parseDate(value, format?, locale?)`, `load(locale)`, `getLocale()`), and it is also kept in sync with the application language. Only the format tokens change:
+
+```diff
+- import { MomentService } from 'ontimize-web-ngx';
++ import { LuxonService } from 'ontimize-web-ngx';
+
+  export class OrdersComponent {
+-   private momentService = inject(MomentService);
++   private luxonService = inject(LuxonService);
+
+    getLabel(value: number): string {
+-     return this.momentService.parseDate(value, 'DD/MM/YYYY');
++     return this.luxonService.parseDate(value, 'dd/MM/yyyy');
+    }
+  }
+```
+
+If your application overrides the static `MomentService.defaultFormat` (default `'L'`), set `LuxonService.defaultFormat` (default `'D'`) instead.
+
+#### Step 5 — Update the `date-class` callbacks
+
+The `[date-class]` callback of `o-date-input` and `o-daterange-input` now receives a Luxon `DateTime`. Moment.js methods called on its parameter throw at runtime:
+
+```diff
+- import { Moment } from 'moment';
++ import { DateTime } from 'luxon';
+
+- customDateClass = (m: Moment) => (m.date() === 1 ? 'first-day-of-month' : '');
++ customDateClass = (dt: DateTime) => (dt.day === 1 ? 'first-day-of-month' : '');
+```
+
+#### Step 6 — Replace direct Moment.js calls in your code
+
+Look for `import ... from 'moment'` and `moment(` in your sources and replace them with the Luxon `DateTime` API:
+
+| Moment.js | Luxon |
+|---|---|
+| `moment()` | `DateTime.now()` |
+| `moment(jsDate)` | `DateTime.fromJSDate(jsDate)` |
+| `moment(millis)` | `DateTime.fromMillis(millis)` |
+| `moment(isoString)` | `DateTime.fromISO(isoString)` |
+| `moment(text, 'DD/MM/YYYY')` | `DateTime.fromFormat(text, 'dd/MM/yyyy')` |
+| `m.format('DD/MM/YYYY')` | `dt.toFormat('dd/MM/yyyy')` |
+| `m.toDate()` / `m.valueOf()` | `dt.toJSDate()` / `dt.toMillis()` |
+| `m.toISOString()` | `dt.toUTC().toISO()` |
+| `m.isValid()` | `dt.isValid` (property) |
+| `m.date()` / `m.month()` / `m.year()` | `dt.day` / `dt.month` / `dt.year` |
+| `m.isoWeekday()` | `dt.weekday` (1 = Monday … 7 = Sunday) |
+| `m.add(1, 'days')` / `m.subtract(1, 'months')` | `dt.plus({ days: 1 })` / `dt.minus({ months: 1 })` |
+| `m.startOf('month')` / `m.endOf('day')` | `dt.startOf('month')` / `dt.endOf('day')` |
+| `a.isBefore(b)` / `a.isAfter(b)` | `a < b` / `a > b` |
+| `a.isSame(b, 'day')` | `a.hasSame(b, 'day')` |
+| `b.diff(a, 'days')` | `b.diff(a, 'days').days` |
+| `m.locale('es')` | `dt.setLocale('es')` |
+
+Watch out for these differences:
+
+- **Luxon objects are immutable.** `m.add(...)` modifies `m`, but `dt.plus(...)`, `minus`, `startOf`, `set` and `setLocale` return a **new** `DateTime` — assign the result (`dt = dt.plus({ days: 1 })`).
+- **Months are 1-based** in Luxon (1 = January), 0-based in Moment.js (0 = January). Review every `month()` call and every month computed by hand.
+- **Weeks start on Monday**: `startOf('week')` uses ISO weeks, while Moment.js followed the locale. Use `startOf('week', { useLocaleWeeks: true })` to keep the locale-dependent behaviour.
+- **Locale**: the framework keeps `LuxonService` in sync with the application language, but it does not change Luxon's global locale. When you create a `DateTime` yourself, pass the locale explicitly, for example `DateTime.fromMillis(value, { locale: this.luxonService.getLocale() })`.
+
+The ambient `DateAdapter` provided by the framework is Luxon-based too. If your application uses its own `mat-datepicker`, its value is now a `DateTime` instead of a `Moment`, and any custom `MAT_DATE_FORMATS` you provide must use Luxon tokens (Step 2).
+
+#### Step 7 — `o-calendar` (ontimize-web-ngx-extra-components)
+
+With `value-type="string"`, `o-calendar` formats the boundaries of its date range filter with Luxon. Set `value-format` explicitly with Luxon tokens instead of relying on its default (`'L'`, a Moment.js token):
+
+```html
+<o-calendar ... value-type="string" value-format="dd/MM/yyyy"></o-calendar>
+```
+
+#### Step 8 — Clean up
+
+Once nothing in your code uses Moment.js:
+
+- Remove any `provideODateAdapter('moment')` you added during the transition.
+- Remove `moment` from your own `package.json` (`npm uninstall moment`). It stays installed as a dependency of `ontimize-web-ngx`.
+- Keep `@angular/material-moment-adapter`: it is still a peerDependency of `ontimize-web-ngx`.
+
+Finally, test the screens that show or edit dates: date inputs and date ranges, table date columns and their filters, and any date-based query sent to the server.
+
 ---
 
-## 20. Action label configuration (`label` field)
+## 19. Action label configuration (`label` field)
 
-Since `18.0.0-next.10`, `OActionStyle` gained a third optional field, `label`, which configures an action's **text** through the same mechanism — and the same precedence — as `variant` and `importance` (see [15. Renamed action and button CSS classes](#15-renamed-action-and-button-css-classes) for background on this model):
+Since `18.0.0`, the built-in actions of the components are configured with the `OActionStyle` model. Its `label` field sets the **text** of an action, with the same precedence as `variant` and `importance`:
 
 ```typescript
 interface OActionStyle {
   variant?: 'outline' | 'flat' | 'basic' | 'raised' | 'icon' | 'fab' | 'mini-fab';
   importance?: 'primary' | 'warn' | 'default';
-  label?: string; // NEW — literal text or a translation key, resolved with oTranslate
+  label?: string; // literal text or a translation key, resolved with oTranslate
 }
 ```
 
-`o-form`, `o-table`, `o-list`, `o-grid` and `o-tree` now resolve every built-in button's text through a new `getActionLabel(attr)` method instead of a hardcoded translation key. The auto-rule default for each `attr` is the same text that already rendered before `next.10`, so existing applications see **no text change** unless they configure `label` explicitly:
+`o-form`, `o-table`, `o-list`, `o-grid` and `o-tree` now resolve every built-in button's text through a new `getActionLabel(attr)` method instead of a hardcoded translation key. The auto-rule default for each `attr` is the same text that version 15 rendered, so existing applications see **no text change** unless they configure `label` explicitly:
 
 | Component | Default labels (`attr` → text) |
 |---|---|
@@ -962,3 +1069,69 @@ A projected `o-button` / `o-table-button` with no explicit `label` input now als
 > **Behavior fix**: the `o-form` toolbar's confirm/accept button previously always displayed a checkmark icon and `'INSERT'`, regardless of the form's actual mode. It now consistently shows a save icon and `'SAVE'` in **both** INSERT and UPDATE mode, resolved through this same mechanism by `attr=update` — so a custom `action-styles` override on `update` (e.g. renaming `'SAVE'`) applies to this button in both modes, while one on `insert` no longer affects it. The button's `attr` HTML attribute (used for its importance/colour and for CSS/E2E hooks) still alternates `insert` / `update` per mode; only the icon and visible text are unified. If your application depended on that button always reading "INSERT" (e.g. E2E tests or custom CSS matching that exact text), update it to `'SAVE'`.
 
 See the [Action styles guide]({{ base_path }}/guide/action-styles/) for the full `OActionStyle` reference, the `action-styles` input on every host component, `OActionStyleProvider` and `O_ACTION_STYLES_CONFIG`.
+
+---
+
+## 20. `o-form` closes the detail after saving
+
+Since `18.0.0`, an `o-form` closes its detail after a successful update, unless `stay-in-record-after-edit="yes"` is set.
+
+`stay-in-record-after-edit` has always been documented with `no` as its default value, but version 15 ignored it on any form with `editable-detail="yes"`, which is also the default. In practice, almost every detail form stayed open after saving. Version 18 respects the input:
+
+| `editable-detail` | `stay-in-record-after-edit` | After saving in v15 | After saving in v18 |
+|---|---|---|---|
+| `yes` (default) | not set | Stays in the record | **Closes the detail** |
+| `yes` (default) | `yes` | Stays in the record | Stays in the record |
+| `no` | not set | Closes the detail | Closes the detail |
+| `no` | `yes` | Stays in the record | Stays in the record |
+
+Nothing fails at compile time or at runtime: the only symptom is that the user is sent back to the list after saving. To keep the version 15 behaviour, set the input on the form:
+
+```html
+<!-- Before: stayed in the record because editable-detail defaults to yes -->
+<o-form attr="customerDetail" service="customers" entity="customer" keys="CUSTOMERID">
+
+<!-- After: ask for it explicitly -->
+<o-form attr="customerDetail" service="customers" entity="customer" keys="CUSTOMERID"
+  stay-in-record-after-edit="yes">
+```
+
+{: .note }
+> This option is set form by form: `O_FORM_GLOBAL_CONFIG` does not include it.
+
+---
+
+## 21. `o-date-input`: `getValue()` no longer converts a `Date`
+
+In version 15, `getValue()` returned a timestamp whenever the stored value was a `Date`, whatever the `value-type` was. Since `18.0.0` it returns the stored value as is, like every other input.
+
+This only affects inputs that hold a `Date`, typically those with `value-type="date"`. If your code expects a number, convert it yourself:
+
+```typescript
+// Before: number, even with value-type="date"
+const startTime: number = this.startDate.getValue();
+
+// After: Date with value-type="date"
+const startTime: number = this.startDate.getValue()?.getTime();
+```
+
+The other types (`timestamp`, `string` and `iso-8601`) are not affected.
+
+---
+
+## 22. `o-form`: `query-fallback-function` also runs on unsuccessful responses
+
+Since `18.0.0`, `query-fallback-function` runs every time the query of the form fails. In version 15 it only ran on HTTP errors; now it also runs when the service answers with an unsuccessful `ServiceResponse`.
+
+If your function assumes it always receives an `HttpErrorResponse`, check the type first:
+
+```typescript
+import { HttpErrorResponse } from '@angular/common/http';
+
+onQueryError = (error: any): void => {
+  const message = error instanceof HttpErrorResponse ? error.statusText : error?.message;
+  // ...
+};
+```
+
+See [Handling errors]({{ base_path }}/components/data/form/overview#handling-errors) in the form documentation for the new error events.

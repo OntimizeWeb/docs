@@ -21,7 +21,7 @@ npm install ontimize-web-ngx-charts --save
 
 | ontimize-web-ngx-charts | ontimize-web-ngx | Angular | luxon |
 |---|---|---|---|
-| 18.0.0-next.0+ | ^18.0.0-next.0 | ^18.2.0 | ^3.4.0 |
+| 18.0.0+ | ^18.0.0 | ^18.2.0 | ^3.7.2 |
 
 > **Note**: `@angular/flex-layout` is no longer a dependency. Replace `fxLayout`/`fxFlex` attributes with `o-flex-*` CSS classes.
 

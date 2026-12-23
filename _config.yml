@@ -22,8 +22,8 @@ versions:
   - url: /docs/v15
     title: 15.x.x
     selected: false
-  - url: /docs/next
-    title: next
+  - url: /docs/v18
+    title: 18.x.x
     selected: true
 
 page_excerpts: true

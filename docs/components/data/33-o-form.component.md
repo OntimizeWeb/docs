@@ -164,6 +164,26 @@ export class YourTemplateComponent { }
 
 You will see that the `o-text-input` field isn't editable in your form changin the declaration of your html.
 
+### Methods that process the query result
+
+Since `18.0.0` the result of the query goes through two protected methods you can override, as already happened with the insert, update and delete operations:
+
+| Method | When it is called | Default behaviour |
+|---|---|---|
+| `postCorrectQuery(data: any)` | The query succeeds | Sets the data in the form with `setData(data)` |
+| `postIncorrectQuery(result: any)` | The query fails, with an HTTP error or an unsuccessful response | Empties the form and notifies the error (see [Handling errors](#handling-errors)) |
+
+```ts
+export class CustomFormComponent extends OFormComponent {
+
+  protected override postCorrectQuery(data: any): void {
+    super.postCorrectQuery(data);
+    // the form already has the new data
+  }
+
+}
+```
+
 ### Form container
 In some applications you may want to place a breadcrumb component on top of your form. **OntimizeWeb** allows this using the `o-form-container` component. Learn more about this component [here]({{ base_path }}/components/data/form/container/overview){:target="_blank"}.
 
@@ -345,4 +365,95 @@ validateBeforeSave= (data: any): OFormValidation => {
   }
   return { valid: errors.length === 0, title: ' Inactive status ', messages: errors }
 }
+```
+
+## Staying in the record after saving
+
+By default the detail form is closed after inserting or updating a record. Use these inputs to change it:
+
+* `stay-in-record-after-edit="yes"` keeps the form open after an update and reloads the record.
+* `after-insert-mode` decides what happens after an insertion: `close` (default), `detail` to open the new record or `new` to start another insertion.
+
+```html
+<o-form service="customers" entity="customer" keys="CUSTOMERID" stay-in-record-after-edit="yes" after-insert-mode="detail">
+  ...
+</o-form>
+```
+
+{: .note }
+> In version 15 a form with `editable-detail="yes"` stayed open after an update even without `stay-in-record-after-edit`. If you are migrating, read [this section of the migration guide]({{ base_path }}/migration-15-to-18/#20-o-form-closes-the-detail-after-saving).
+
+## Handling errors
+
+When an operation fails, `o-form` shows an error dialog. To handle the error yourself, listen to the event of that operation:
+
+| Event | Operation | Emitted value |
+|---|---|---|
+| `onLoadError` | Query | The HTTP error or the unsuccessful `ServiceResponse` |
+| `onInsertError` | Insert | The HTTP error or, if the response is unsuccessful, its message (`string`) |
+| `onUpdateError` | Update | The HTTP error or, if the response is unsuccessful, its message (`string`) |
+| `onDeleteError` | Delete | The HTTP error or, if the response is unsuccessful, its message (`string`) |
+
+While an event has a listener, the default dialog of that operation is not shown.
+
+```html
+<o-form service="customers" entity="customer" keys="CUSTOMERID"
+  (onInsertError)="showError($event)" (onUpdateError)="showError($event)">
+  ...
+</o-form>
+```
+
+```ts
+import { HttpErrorResponse } from '@angular/common/http';
+
+showError(error: any) {
+  const message = error instanceof HttpErrorResponse ? error.statusText : error;
+  this.snackBarService.open(message);
+}
+```
+
+A failed query can also be handled with the `query-fallback-function` input. If the form has both that function and a listener for `onLoadError`, both are executed; the default dialog is only shown when there is neither.
+
+## Replacing the service calls
+
+The `query-function`, `insert-function`, `update-function` and `delete-function` inputs replace the call the form makes to its service, for example to send the data to a different endpoint. Everything else stays the same: validation, `onBefore*` events, loader, success and error messages and closing the detail.
+
+Each function must return an `Observable<ServiceResponse>`:
+
+| Input | Function |
+|---|---|
+| `query-function` | `(queryParams: OQueryParams) => Observable<ServiceResponse>` |
+| `insert-function` | `(values: object, entity: string, sqlTypes?: object) => Observable<ServiceResponse>` |
+| `update-function` | `(filter: object, values: object, entity: string, sqlTypes?: object) => Observable<ServiceResponse>` |
+| `delete-function` | `(filter: object, entity: string, sqlTypes?: object) => Observable<ServiceResponse>` |
+
+```html
+<o-form service="customers" entity="customer" keys="CUSTOMERID" [insert-function]="insertCustomer">
+  ...
+</o-form>
+```
+
+```ts
+// Arrow function, so that `this` is your component
+insertCustomer = (values: object, entity: string, sqlTypes?: object): Observable<ServiceResponse> => {
+  return this.customerService.register(values, entity, sqlTypes);
+};
+```
+
+The inputs are independent: the operations without a function keep using the service.
+
+## Back button visibility
+
+The `show-back-button` input controls when the back button of the form toolbar is shown:
+
+| Value | The button is shown |
+|---|---|
+| `auto` (default) | When the form is a detail |
+| `yes`, `true` or `all` | Always |
+| `no` or `false` | Never |
+| List of modes separated by `;` | Only in those modes: `R` (initial), `I` (insert) and `U` (update) |
+
+```html
+<!-- Only while inserting or updating -->
+<o-form show-back-button="I;U" ...>
 ```

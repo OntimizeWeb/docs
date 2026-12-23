@@ -410,6 +410,30 @@ export const appConfig: ApplicationConfig = {
 };
 ```
 
+### Space for hints and errors
+
+By default every input reserves one line under the field for its hint or error message, so the layout does not move when the message appears. Set `subscriptSizing` to `dynamic` to take up that space only when there is a message to show, which suits compact forms:
+
+```html
+<o-text-input attr="NAME" subscriptSizing="dynamic"></o-text-input>
+```
+
+To apply it to every input in the application, use the `O_INPUTS_OPTIONS` token:
+
+```typescript
+export const appConfig: ApplicationConfig = {
+  providers: [
+    provideOntimizeWeb(CONFIG, appRoutes),
+    { provide: O_INPUTS_OPTIONS, useValue: { subscriptSizing: 'dynamic' } }
+  ]
+};
+```
+
+The value set on an input takes precedence over the global one.
+
+{: .note }
+> The name of this input is written in camel case (`subscriptSizing`), the same as in Angular Material's `mat-form-field`.
+
 ## Visibility <span class='menuitem-badge'> new </span>
 The `oHidden` directive is used to hide form data components.
 

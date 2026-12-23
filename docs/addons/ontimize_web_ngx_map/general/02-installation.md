@@ -12,32 +12,63 @@ nav_order: 2
 ## Installation
 
 ```bash
-  npm install ontimize-web-ngx-map --save
+npm install ontimize-web-ngx-map --save
 ```
+
+### Compatibility
+
+| ontimize-web-ngx-map | ontimize-web-ngx | Angular |
+|---|---|---|
+| 18.0.0+ | ^18.0.0 | ^18.2.0 |
+
+> **Breaking change**: `@angular/flex-layout` has been removed. Replace `fxLayout`/`fxFlex` template attributes with `o-flex-*` CSS utility classes.
+
+> **Breaking change**: all map components (`OMapComponent`, `OMapLayerComponent`, `OMarkerComponent`, etc.) are now **standalone**. `OMapModule` is kept for backward compatibility and re-exports them.
 
 ## Usage
 
-Finally, you can use ontimize-web-ngx-map in your Ontimize Web project.
-
 ### Import into your application
 
+#### Option A — Standalone component (recommended)
 
-Include the library map module into your app in the module where you want to use it.
+Import the map components you use in your template and register `OMAP_PROVIDERS`. These providers include the map translation service, which `OMapModule` used to register for you:
 
-```bash
-...
+```typescript
+import { OMAP_PROVIDERS, OMapComponent } from 'ontimize-web-ngx-map';
+
+@Component({
+  standalone: true,
+  imports: [OMapComponent],
+  providers: [...OMAP_PROVIDERS],
+  template: `<o-map attr="basic-usage-map" center="42.240599, -8.720727" zoom="11"></o-map>`
+})
+export class MyComponent {}
+```
+
+If you project other map components into `o-map` (for example `o-map-layer` or `o-map-base-layer`), add their classes (`OMapLayerComponent`, `OMapBaseLayerComponent`, ...) to `imports` too.
+
+You can also register `OMAP_PROVIDERS` once for the whole application instead of in each component:
+
+```typescript
+bootstrapApplication(AppComponent, {
+  providers: [
+    provideOntimizeWeb(CONFIG),
+    ...OMAP_PROVIDERS
+  ]
+});
+```
+
+#### Option B — NgModule
+
+`OMapModule` exports every map component and registers `OMAP_PROVIDERS`:
+
+```typescript
 import { OMapModule } from 'ontimize-web-ngx-map';
-...
 
 @NgModule({
-  imports: [
-    OMapModule,
-    /* other imports */
-  ],
-  declarations: ...
-  providers: ...
+  imports: [OMapModule]
 })
-export class ExampleModule { }
+export class ExampleModule {}
 ```
 
 

@@ -319,7 +319,6 @@ Version 18 exposes all colours as **runtime CSS custom properties** — no SCSS 
 | `--o-bg-app-bar` | App bar / toolbar background |
 | `--o-bg-sidenav-overlay` | Sidenav overlay colour |
 | `--o-font-family` | Global font family |
-| `--o-input-icon-size` | Input icon size |
 
 ### Material 3 system tokens (`--mat-sys-*`)
 
@@ -431,7 +430,7 @@ export class AppComponent {
 
 ## Clear SaSS — neutral surfaces (optional)
 
-Since `18.0.0-next.4`, the `ontimize-neutral-surfaces` mixin removes the primary-colour tint from elevated surfaces, producing a clean neutral look:
+Since `18.0.0`, the `ontimize-neutral-surfaces` mixin removes the primary-colour tint from elevated surfaces, producing a clean neutral look:
 
 ```scss
 html {

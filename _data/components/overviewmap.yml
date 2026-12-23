@@ -3,6 +3,10 @@ directive : "o-map"
 apiTitle: "OMapComponent"
 
 attributes: [{
+  name: "attr",
+  description: "Map identifier. If it is not set, a random identifier is generated.",
+  type: "string"
+},{
   name: "center",
   description: "Initialize the map with a given center in latitude and longitude. e.g center='42.240599;-8.720727'",
   type: "LatLng"
@@ -69,10 +73,10 @@ attributes: [{
   description: "Show or not context menu",
   type: ""
 },{
-  name: "group-markers",
-  description: "Enable to display a large number of markers on a map.",
+  name: "query-features-in-bounds",
+  description: "Reload the features of the GeoJSON layers that use a service each time the map stops moving. Each `o-map-layer` can override it.",
   type: "boolean",
-  default: false
+  default: true
 }]
 
 outputs: [{

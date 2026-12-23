@@ -78,6 +78,10 @@ attributes: [{
   description: "Icon of layer",
   type: "string",
 },{
+  name: "layer-options",
+  description: "Layer configuration of type `OMapLayerOptions`: `layerOptions`, `layerStyles`, `iconOptions`, `popupOptions`, `tooltipOptions` and `customOptions`.",
+  type: "OMapLayerOptions"
+},{
   name: "crs",
   description: "CRS",
   type: "string"

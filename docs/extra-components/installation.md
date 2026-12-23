@@ -20,7 +20,15 @@ The **ontimize-web-ngx-extra-components** library requires **ontimize-web-ngx** 
 
 | extra-components | ontimize-web-ngx | Angular |
 |---|---|---|
-| 18.0.0-next.0+ | ^18.0.0-next.0 | ^18.2.0 |
+| 18.0.0+ | ^18.0.0 | ^18.2.0 |
+
+Besides **ontimize-web-ngx**, the library declares these peer dependencies. npm installs them automatically unless you use `--legacy-peer-deps`; in that case, make sure they are in your project:
+
+| Package | Version |
+|---|---|
+| `@angular/core`, `@angular/common`, `@angular/material` | ^18.2.0 |
+| `moment` | ^2.30.1 |
+| `@angular/cdk`, `@angular/forms` | ^18.2.0 |
 
 ## Usage
 

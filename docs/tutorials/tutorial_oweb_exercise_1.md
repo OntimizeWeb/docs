@@ -528,7 +528,7 @@ automáticamente, (la opción ```-o```), y estableciendo la dirección del host 
     "@angular/pwa": "^18.2.0",
     "@angular/router": "^18.2.0",
     "@angular/service-worker": "^18.2.0",
-    "ontimize-web-ngx": "^18.0.0-next.4",
+    "ontimize-web-ngx": "^18.0.0",
     "rxjs": "~7.8.0",
     "tslib": "^2.3.0",
     "zone.js": "~0.14.0"

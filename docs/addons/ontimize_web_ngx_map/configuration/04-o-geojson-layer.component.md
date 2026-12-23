@@ -11,7 +11,7 @@ nav_order: 7
 ## Introduction
 
 
-You can add multiple WMS layers to your map.
+You can add multiple GeoJSON layers to your map.
 
 
 ## Basic Example
@@ -74,7 +74,7 @@ export class GeoJSONLayerComponent implements OnInit {
   /*configure provide*/
   { provide: 'geojson-train-lines', useClass: GeoServerService, deps: [Injector] },
   { provide: 'geojson-train-stations', useClass: GeoServerService, deps: [Injector] },
-  { provide: 'geojson-municipality', useClass: GeoServerService, deps: [Injector]
+  { provide: 'geojson-municipality', useClass: GeoServerService, deps: [Injector] }
 ```
 
 *GeoServerService*

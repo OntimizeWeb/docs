@@ -31,18 +31,16 @@ In this section you can check the different releases of **OntimizeWeb** and its 
     </thead>
     <tbody>
     <tr>
-        <td>18.0.0-next.4</td>
-        <td>18.0.0-next.0</td>
-        <td>15.0.1 †</td>
-        <td>18.0.0-next.0</td>
-        <td>18.0.0-next.0</td>
-        <td>18.0.0-next.0</td>
-        <td>18.0.0-next.0</td>
+        <td>18.0.0</td>
+        <td>18.0.0</td>
+        <td>18.0.0</td>
+        <td>18.0.0</td>
+        <td>18.0.0</td>
+        <td>18.0.0</td>
+        <td>18.0.0</td>
     </tr>
     </tbody>
 </table>
-
-† ontimize-web-ngx-map has not yet been migrated to Angular 18.
 
 ### Angular 15
 

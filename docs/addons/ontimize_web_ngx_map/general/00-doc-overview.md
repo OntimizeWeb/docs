@@ -13,6 +13,8 @@ nav_order: 1
 
 The **OntimizeWeb** map allows you to manage maps your application like creating markers, managing events, using GeoJson and integrating WMS service, etc.
 
+From version **18.0.0**, the library requires `ontimize-web-ngx ^18.0.0` and Angular `^18.2.0`. All map components are now **standalone**. Import them directly together with `OMAP_PROVIDERS`, or keep using `OMapModule`. See the [installation guide]({{ base_path }}/map/installation/) for details.
+
 
 ![Basic map]({{ "/assets/images/map/basic-map.png" | absolute_url }}){: .comp-example-img width='60%'}
 
@@ -73,13 +75,13 @@ GeoJSON is becoming a very popular data format among many GIS technologies and s
 
 ## Integrating WMS
 
-To use a WMS service in `o-map`, we can use `o-map-layer` component that provide the base WMS URL with `layer-base-url` and `layer-base-url` attribute specify whatever WMS options you need.
+To use a WMS service in `o-map`, we can use the `o-map-layer` component: the `layer-base-url` attribute provides the base WMS URL and the `layer-options` attribute specifies whatever WMS options you need.
 
 ```
  <o-map #oMapWMS center="40.712784,-74.005941" zoom="10" min-zoom="6" max-zoom="20" base-layer-ids="BasemapAT.basemap"
       zoom-control="yes" search-control="yes" layer-panel-visible="no">
       <o-map-layer layer-type="WMS" layer-id="wms-example-airports" layer-base-url="https://basemap.nationalmap.gov/arcgis/rest/services/USGSHydroCached/MapServer/tile/{z}/{y}/{x}"
-        [`layer-base-url`]="getWMSLayerOptions()" layer-menu-label="National Hydrography Dataset"
+        [layer-options]="getWMSLayerOptions()" layer-menu-label="National Hydrography Dataset"
         layer-menu-label-secondary="USGS The National Map: National Hydrography Dataset.">
       </o-map-layer>
       <o-map-layer layer-type="WMS" layer-id="wms-example-mediumcities" layer-base-url="https://basemap.nationalmap.gov/arcgis/rest/services/USGSTopo/MapServer/tile/{z}/{y}/{x}"

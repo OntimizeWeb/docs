@@ -1,5 +1,5 @@
 directive: "o-calendar"
-version: "18.0.0-next.4"
+version: "18.0.0"
 
 apiTitle: "OCalendarComponent"
 inheritedAttributes:
@@ -168,9 +168,9 @@ attributes:
     {
       name: "empty-cell-text",
       type: "string",
-      default: "···",
+      default: "",
       required: "",
-      description: "Text shown in place of a day's event list in the agenda (`show-hours=\"no\"`) when it has no events. Set to `''` to show nothing.",
+      description: "Text shown in place of a day's event list in the agenda (`show-hours=\"no\"`) when it has no events. By default nothing is shown.",
     },
     {
       name: "max-events-per-month-cell",

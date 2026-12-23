@@ -144,7 +144,7 @@ constructor( private reportStoreService: OReportStoreService) {}
 
 ## Customizing the report store service
 
-The report store service can be replaced using the injection token `O_REPORT_STORE_SERVICE` (since *ontimize-web-ngx-report@18.0.0-next.1*). If no service is provided, `OReportStoreService` is used for **OntimizeEE** backends and `JSONAPIReportStoreService` for **JSON:API** backends. The service provided is used both by the report management module and by any component that injects `OReportStoreService`.
+The report store service can be replaced using the injection token `O_REPORT_STORE_SERVICE` (since *ontimize-web-ngx-report@18.0.0*). If no service is provided, `OReportStoreService` is used for **OntimizeEE** backends and `JSONAPIReportStoreService` for **JSON:API** backends. The service provided is used both by the report management module and by any component that injects `OReportStoreService`.
 
 - Extend `OReportStoreService` (or `JSONAPIReportStoreService` if your application uses **JSON:API**) and override the methods you need. In this example, the logged user is sent as a parameter to every report.
 
