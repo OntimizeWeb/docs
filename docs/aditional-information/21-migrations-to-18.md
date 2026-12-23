@@ -918,10 +918,12 @@ Most common equivalences:
 
 `oLuxon` takes the same `{ format }` argument as `oMoment`, with Luxon tokens:
 
+{% raw %}
 ```diff
 - {{ order.date | oMoment:{ format: 'DD/MM/YYYY' } }}
 + {{ order.date | oLuxon:{ format: 'dd/MM/yyyy' } }}
 ```
+{% endraw %}
 
 In standalone components, import `OLuxonPipe` instead of `OMomentPipe`:
 
