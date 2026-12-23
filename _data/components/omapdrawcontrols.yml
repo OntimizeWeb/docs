@@ -49,4 +49,9 @@ attributes: [{
   name: "delete-handler-options",
   description: "Delete handler options",
   type: "any"
+},{
+  name: "show-controls",
+  description: "Show or not the draw toolbar.",
+  type: "boolean",
+  default: true
 }]

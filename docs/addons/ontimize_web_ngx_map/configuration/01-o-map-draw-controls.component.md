@@ -11,7 +11,7 @@ nav_order: 4
 ## Introduction
 
 
-The component *o-map-draw-controls* is used to show a draw toolbar into the map. You can catch the events triggered with the outputs described in API section.
+The component *o-map-draw-controls* is used to show a draw toolbar into the map. You can catch the events triggered while drawing with the `onDraw*` outputs of `o-map` (for example, `onDrawEvent`).
 
 
 ## Basic Example
@@ -21,7 +21,7 @@ This is a basic example of a *Map* using the component *o-map-draw-controls* ins
 *HTML*
 
 ```html
-<o-map #oMapMarker center="42.940599, -7.120727" zoom="8" min-zoom="3" max-zoom="20" zoom-control="yes"
+<o-map #oMap center="42.940599, -7.120727" zoom="8" min-zoom="3" max-zoom="20" zoom-control="yes"
     search-control="no" layer-panel-visible="no" (onDrawEvent)="addDrawEvent($event)">
     <o-map-crs crs="EPSG4326"></o-map-crs>
     <o-map-draw-controls></o-map-draw-controls>
